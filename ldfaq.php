@@ -110,7 +110,7 @@ class LdFaq extends Module
         $parent = new Tab();
         $parent->class_name = 'AdminLdfaq';
         $parent->module = $this->name;
-        $parent->id_parent = 0; // racine du menu
+        $parent->id_parent = (int) Tab::getIdFromClassName('IMPROVE'); // racine du menu
         $parent->icon = 'help_outline';
         foreach (Language::getLanguages(false) as $lang) {
             $parent->name[$lang['id_lang']] = 'FAQ';

@@ -6,7 +6,8 @@ class AdminLdfaqFaqController extends ModuleAdminController{
         $this->table = 'ldfaq_faq';
         $this->className = 'LdFaqFaq';
         $this->bootstrap = true;
-
+        $this->identifier = 'id_ldfaq_faq';
+        
         parent::__construct();
 
         $this->fields_list = [
@@ -15,20 +16,23 @@ class AdminLdfaqFaqController extends ModuleAdminController{
                 'align' => 'center',
                 'class' => 'fixed-width-xs',
             ],
+            'position' => [
+                'title' => 'Position',
+                'align' => 'center',
+                'width' => 'auto',
+                'filter_key' => 'a!position',
+                'position' => 'position',  // active le drag & drop
+            ],
             'question' => [
                 'title' => 'Question',
-                'filter_key' => 'b!question',  // important : préfixe l'alias du JOIN
+                'filter_key' => 'b!question',
+                'class' => 'fixed-width-lg',  // important : préfixe l'alias du JOIN
             ],
             'category_name' => [
                 'title' => 'Catégorie',
                 'filter_key' => 'cl!name',
             ],
-            'position' => [
-                'title' => 'Position',
-                'align' => 'center',
-                'filter_key' => 'a!position',
-                'position' => 'position',  // active le drag & drop
-            ],
+           
             'active' => [
                 'title' => 'Active',
                 'align' => 'center',
@@ -105,4 +109,5 @@ class AdminLdfaqFaqController extends ModuleAdminController{
         $this->_orderBy = 'a.position';
         $this->_orderWay = 'ASC';
     }
+    
 }
