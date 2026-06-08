@@ -4,6 +4,9 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
 class LdFaq extends Module
 {
     public function __construct()
@@ -86,6 +89,8 @@ class LdFaq extends Module
 
         foreach ($sql as $query) {
             if (!Db::getInstance()->execute($query)) {
+                die(Db::getInstance()->getMsgError());
+
                 return false;
             }
         }
@@ -111,6 +116,7 @@ class LdFaq extends Module
             $parent->name[$lang['id_lang']] = 'FAQ';
         }
         if (!$parent->add()) {
+            PrestaShopLogger::addLog('Erreur lors de l\'installation de l\'onglet parent FAQ', 1, null, null, null, true);
             return false;
         }
         // Sous-onglet Catégories
@@ -122,6 +128,7 @@ class LdFaq extends Module
             $tabCat->name[$lang['id_lang']] = 'Catégories FAQ';
         }
         if (!$tabCat->add()) {
+            PrestaShopLogger::addLog('Erreur lors de l\'installation de l\'onglet Catégories FAQ', 1, null, null, null, true);
             return false;
         }
         // Sous-onglet FAQ
@@ -132,7 +139,11 @@ class LdFaq extends Module
         foreach (Language::getLanguages(false) as $lang) {
             $tabFaq->name[$lang['id_lang']] = 'Questions FAQ';
         }
-        return $tabFaq->add();
+        if (!$tabFaq->add()) {
+            PrestaShopLogger::addLog('Erreur lors de l\'installation de l\'onglet Questions FAQ', 1, null, null, null, true);
+            return false;
+        }
+        return true;
     }
     
     private function uninstallTabs()

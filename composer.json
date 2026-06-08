@@ -1,0 +1,6 @@
+{
+    "name": "ld/ldfaq",
+    "autoload": {
+        "classmap": ["classes/"]
+    }
+}

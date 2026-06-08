@@ -1,4 +1,5 @@
 <?php
+
 class AdminLdfaqCategoryController extends ModuleAdminController
 {
     public function __construct()
