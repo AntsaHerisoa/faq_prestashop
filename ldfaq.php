@@ -35,6 +35,7 @@ class LdFaq extends Module
             && $this->registerHook('displayFooter')
             && $this->registerHook('displayHeader')
             && $this->registerHook('displayHome')
+            && $this->registerHook('moduleRoutes')
             && $this->createDatabaseTable()
             && $this->installTabs();
     }
@@ -45,6 +46,7 @@ class LdFaq extends Module
             && $this->unregisterHook('displayFooter')
             && $this->unregisterHook('displayHeader')
             && $this->unregisterHook('displayHome')
+            && $this->unregisterHook('moduleRoutes')
             && $this->dropDatabaseTable()
             && $this->uninstallTabs();
     }
@@ -65,7 +67,9 @@ class LdFaq extends Module
             id_ldfaq_category INT UNSIGNED NOT NULL,
             id_lang INT UNSIGNED NOT NULL,
             name VARCHAR(255) NOT NULL,
-            PRIMARY KEY (id_ldfaq_category, id_lang)
+            link_rewrite VARCHAR(255) NOT NULL,
+            PRIMARY KEY (id_ldfaq_category, id_lang),
+            KEY `link_rewrite` (`link_rewrite`)
         );";
 
         $sql[] = "CREATE TABLE "._DB_PREFIX_."ldfaq_faq (
@@ -173,5 +177,41 @@ class LdFaq extends Module
         return $this->display(__FILE__, 'views/templates/hook/displayHome.tpl');
     }
 
-
+    /**
+     * Friendly URLs:
+     *   /faq                 -> controllers/front/faq.php (no category)
+     *   /faq/{category-slug} -> same controller with `category` filled in
+     *
+     * `keywords` rules MUST match what `Tools::str2url()` can produce.
+     */
+    public function hookModuleRoutes($params)
+    {
+        return [
+            'module-ldfaq-faq_category' => [
+                'controller' => 'faq',
+                'rule'       => 'faq/{category}',
+                'keywords'   => [
+                    'category' => [
+                        'regexp' => '[_a-zA-Z0-9\-]+',
+                        'param'  => 'category',
+                    ],
+                ],
+                'params' => [
+                    'fc'     => 'module',
+                    'module' => 'ldfaq',
+                    'controller' => 'faq',
+                ],
+            ],
+            'module-ldfaq-faq' => [
+                'controller' => 'faq',
+                'rule'       => 'faq',
+                'keywords'   => [],
+                'params'     => [
+                    'fc'         => 'module',
+                    'module'     => 'ldfaq',
+                    'controller' => 'faq',
+                ],
+            ],
+        ];
+    }
 }

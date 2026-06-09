@@ -109,5 +109,10 @@ class AdminLdfaqFaqController extends ModuleAdminController{
         $this->_orderBy = 'a.position';
         $this->_orderWay = 'ASC';
     }
-    
+
+    public function setMedia($isNewTheme = false)
+    {
+        parent::setMedia($isNewTheme);
+        $this->addCSS($this->module->getPathUri().'views/css/admin.css');
+    }
 }
